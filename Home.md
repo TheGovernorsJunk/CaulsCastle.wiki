@@ -1,3 +1,3 @@
 Welcome to the MetroidClone wiki!
 
-The project is in its early stages. Please refer to the [Game Design Document](https://github.com/evinstk/MetroidClone/doc/gdd.pdf) for a summary of project goals.
+The project is in its early stages. Please refer to the [Game Design Document](https://github.com/evinstk/MetroidClone/blob/master/doc/gdd.pdf) for a summary of project goals.
