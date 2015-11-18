@@ -1,0 +1,6 @@
+# Scripting Developer's Guide
+
+## Scripting vs. Programming
+In general, the distinction between the terms "scripting" and "programming" is mostly artificial. In this context, we will employ a specialized usage. "Programming" refers to writing the low-level instructions that the CPU and GPU perform to process input, update world state, and render a frame to the screen. Programmers work on the engine side of the code. "Scripting" refers to using the API exposed by the engine in a high-level manner to create things like characters, events, items&mdash;things your gamer is interested in.
+
+By this usage, nothing necessitates that programming or scripting be done in a particular language. By convention here, programmers write in C++ whereas scripters write in Lua, but scripters in principle could also write in C++ in a more high-level manner if they were so inclined (this is the setup for games like FTL). We've chosen to delineate the two activities along language boundaries in order to skip the compilation step required by C++. That way anyone can tweak the script without having to recompile.
