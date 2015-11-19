@@ -1,3 +1,8 @@
+### Lua
+The scripting language of choice is [Lua](http://www.lua.org). As it says in the language's "About" page, "Lua is a powerful, fast, lightweight, embeddable scripting language." It's ability to be embedded in C programs makes it a good choice for this project.
+
+Tantech engine exposes an API to Lua allowing scripts to configure how the engine is run. A scripter can create an entity, assign it components (e.g., transform component, animation component, physics component, etc.), and let the engine handle the rest.
+
 ### Scripting vs. Programming
 In general, the distinction between the terms "scripting" and "programming" is mostly artificial. In this context, we will employ a specialized usage. "Programming" refers to writing the low-level instructions that the CPU and GPU perform to process input, update world state, and render a frame to the screen. Programmers work on the engine side of the code. "Scripting" refers to using the API exposed by the engine in a high-level manner to create things like characters, events, items&mdash;things your gamer is interested in.
 
