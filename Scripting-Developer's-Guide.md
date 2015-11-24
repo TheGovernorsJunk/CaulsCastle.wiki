@@ -1,3 +1,9 @@
+## Tutorial
+This tutorial aims to get a scripter comfortable with Tantech's Lua API. It assumes a familiarity with Lua 5.3. If you're not already familiar with the language, please go through [the official documentation](http://www.lua.org/manual/5.3/) and pay special attention to the chapters "Basic Concepts," "The Language," and "Standard Libraries." You will not need to concern yourself with interfacing with C since that task has already been done by the engine.
+
+A scripter does not need to compile the engine in order to do work. The engine dynamically loads scripts and executes them on the fly. Therefore, a scripter may simply use the binary executables of MetroidClone downloadable at [AppVeyor](https://ci.appveyor.com/project/evinstk/metroidclone/build/artifacts). This tutorial makes use of the MapRunner project, which you can either compile yourself from the repository or get from the zip archive at the download link.
+
+## Concepts
 ### Lua
 The scripting language of choice is [Lua](http://www.lua.org). As it says in the language's "About" page, "Lua is a powerful, fast, lightweight, embeddable scripting language." It's ability to be embedded in C programs makes it a good choice for this project.
 
