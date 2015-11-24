@@ -27,7 +27,13 @@ Run either cmd.exe (search it in Windows) or Git bash and enter the following co
 
 This will run MapRunner loading the script at the given path. You should see a new window of the loaded map and a console input prompt.
 
-#### MapRunner execution
+#### MapRunner Execution
+MapRunner is designed to be very simple. It initializes Tantech's component modules and entity system, loads a map and script, and that's it.
+
+Take a look at the samples/map01 directory. There are three files of interest.
+ * **map.tmx.** This is the TMX file loaded by the Tiled program. You can edit the map's contents with Tiled by loading this file. The engine currently does *not* load the TMX file; in fact, it has no knowledge of it whatsoever.
+ * **map.lua.** This is a Lua file exported from Tiled. After making changes to the map, the map designer can export the map in Tiled into a Lua format. This is the file loaded by the Tantech engine; it is the argument supplied to the MapRunner executable.
+ * **main.lua.** This is an optional custom Lua file written by a scripter. After MapRunner loads the given map, it searches for a `main.lua` file in the same directory as the map. If none is found, it logs a warning to the console but continues to load the map. `main.lua` contains a `main` function. Much like most C-style languages, the `main` function is the entry point for the script's execution. If the `main.lua` file does not contain a `main` function, the engine throws an exception and MapRunner quits in an error state.
 
 ## Concepts
 ### Lua
