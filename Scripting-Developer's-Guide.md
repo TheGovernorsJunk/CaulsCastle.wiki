@@ -1,7 +1,16 @@
 ## Tutorial
+### Introduction
 This tutorial aims to get a scripter comfortable with Tantech's Lua API. It assumes a familiarity with Lua 5.3. If you're not already familiar with the language, please go through [the official documentation](http://www.lua.org/manual/5.3/) and pay special attention to the chapters "Basic Concepts," "The Language," and "Standard Libraries." You will not need to concern yourself with interfacing with C since that task has already been done by the engine.
 
 A scripter does not need to compile the engine in order to do work. The engine dynamically loads scripts and executes them on the fly. Therefore, a scripter may simply use the binary executables of MetroidClone downloadable at [AppVeyor](https://ci.appveyor.com/project/evinstk/metroidclone/build/artifacts). This tutorial makes use of the MapRunner project, which you can either compile yourself from the repository or get from the zip archive at the download link.
+
+### Setting up MapRunner
+MapRunner is a simple project designed to load a script chosen by the user at runtime. It's best started either from Visual Studio or from the command line (cmd.exe or Git bash) since it requires an argument to run (you can also create a Windows shortcut with a target to the executable and the argument, but this can be somewhat awkward).
+
+#### Visual Studio
+If you are compiling from Visual Studio, you can supply the argument in the project settings. Right-click on the MapRunner project in the Solution Explorer and select Properties. Select the Debugging menu and ensure you have these settings:
+> Command Arguments: samples\map01\map.lua
+> Working Directory: $(ProjectDir)..\..
 
 ## Concepts
 ### Lua
