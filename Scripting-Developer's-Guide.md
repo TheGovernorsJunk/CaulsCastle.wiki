@@ -4,10 +4,11 @@ This tutorial aims to get a scripter comfortable with Tantech's Lua API. It assu
 
 A scripter does not need to compile the engine in order to do work. The engine dynamically loads scripts and executes them on the fly. Therefore, a scripter may simply use the binary executables of MetroidClone downloadable at [AppVeyor](https://ci.appveyor.com/project/evinstk/metroidclone/build/artifacts). This tutorial makes use of the MapRunner project, which you can either compile yourself from the repository or get from the zip archive at the download link.
 
-### Setting up MapRunner
+### MapRunner
 MapRunner is a simple project designed to load a script chosen by the user at runtime. It's best started either from Visual Studio or from the command line (cmd.exe or Git bash) since it requires an argument to run. (You can also create a Windows shortcut with a target to the executable and the argument, but this can be somewhat awkward.)
 
-#### Visual Studio
+#### Setup
+##### Visual Studio
 If you are compiling from Visual Studio, you can supply the argument in the project settings. Right-click on the MapRunner project in the Solution Explorer and select Properties. Select the Debugging menu and ensure you have these settings:
 > Command Arguments: samples\map01\map.lua  
 > Working Directory: $(ProjectDir)..\\..
@@ -16,7 +17,7 @@ The argument is a path to a Lua export from Tiled. The working directory setting
 
 Ensure the project runs by building the solution, setting MapRunner as the StartUp project (right-click MapRunner in the Solution Explorer and click Set as StartUp Project), and running. You should see the map appear in a new window and prompt in a console input.
 
-#### Command Line
+##### Command Line
 If you're running from the command line, you've most likely downloaded the binaries from AppVeyor. Otherwise, you should use the Visual Studio method above.
 
 Run either cmd.exe (search it in Windows) or Git bash and enter the following commands. (Note: If using Git bash, substitute backslashes ("\\") for forward slashes ("/").)
@@ -25,6 +26,8 @@ Run either cmd.exe (search it in Windows) or Git bash and enter the following co
     $ .\MapRunner.exe samples\map01\map.lua
 
 This will run MapRunner loading the script at the given path. You should see a new window of the loaded map and a console input prompt.
+
+#### MapRunner execution
 
 ## Concepts
 ### Lua
