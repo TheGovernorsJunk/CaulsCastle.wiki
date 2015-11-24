@@ -38,9 +38,17 @@ Take a look at the samples/map01 directory. There are three files of interest.
 The scripter's work is done in `main.lua`. The scripter is free to make as many Lua files as they want and import them as necessary, but the engine requires there to be a `main` function in `main.lua` to run.
 
 ### The Entity-Component System and Lua
-Tantech engine is built as an entity-component system style of game engine. The concept can be a bit jarring to those used to more class-based entity systems, but its benefits&mdash;especially in scripting environments&mdash;outweigh its initial counterintuitiveness. This section introduces the concept of an entity-component system.
+Tantech engine is built as an entity-component system (ECS) style of game engine. The concept can be a bit jarring to those used to more class-based entity systems, but its benefits&mdash;especially in scripting environments&mdash;outweigh its initial counterintuitiveness. This section introduces the concept of an entity-component system.
 
 Generally, **"entity"** in a game engine is a term used to denote an object in the game world. These are sometimes called GameObjects in other game engines. The player's avatar, for example, is an entity (as are the enemies they encounter, items they collect&mdash;basically anything that can be individualized in the game world).
+
+In the context of an ECS, an entity is a _handle_ for a collection of components. This is an important concept to grasp. At an entity's creation, it has no properties associated with it whatsoever. It has no position in the world, sprite to render, etc. It's simply a handle used to associate multiple components with each other.
+
+In order for an entity to have any kind of meaning in the game world, it must be assigned components. A **component** represents some property of an entity. If you want to give your entity a position in the game world, you would assign it a transform component, which stores a matrix that transforms an entity's local coordinates into world coordinates (more on this later).
+
+We also need to be able to destroy entities when they are no longer required. If your avatar destroys an enemy, then the engine should free up the resources used by its entity. Tantech engine is designed so that once an entity is marked as destroyed, then all of its associated components are freed as well.
+
+That is the gist of an entity-component system. Now we'll cover how Tantech engine exposes its ECS interface to the Lua scripter.
 
 ## Concepts
 ### Lua
