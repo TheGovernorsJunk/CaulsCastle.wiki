@@ -9,8 +9,7 @@ MapRunner is a simple project designed to load a script chosen by the user at ru
 
 #### Visual Studio
 If you are compiling from Visual Studio, you can supply the argument in the project settings. Right-click on the MapRunner project in the Solution Explorer and select Properties. Select the Debugging menu and ensure you have these settings:
-> Command Arguments: samples\map01\map.lua
-
+> Command Arguments: samples\map01\map.lua  
 > Working Directory: $(ProjectDir)..\..
 
 ## Concepts
