@@ -28,12 +28,19 @@ Run either cmd.exe (search it in Windows) or Git bash and enter the following co
 This will run MapRunner loading the script at the given path. You should see a new window of the loaded map and a console input prompt.
 
 #### MapRunner Execution
-MapRunner is designed to be very simple. It initializes Tantech's component modules and entity system, loads a map and script, and that's it.
+MapRunner is designed to be very simple. It initializes Tantech's component modules and entity system, loads a map and script, provides console input for runtime scripting, and that's it.
 
 Take a look at the samples/map01 directory. There are three files of interest.
  * **map.tmx.** This is the TMX file loaded by the Tiled program. You can edit the map's contents with Tiled by loading this file. The engine currently does *not* load the TMX file; in fact, it has no knowledge of it whatsoever.
  * **map.lua.** This is a Lua file exported from Tiled. After making changes to the map, the map designer can export the map in Tiled into a Lua format. This is the file loaded by the Tantech engine; it is the argument supplied to the MapRunner executable.
  * **main.lua.** This is an optional custom Lua file written by a scripter. After MapRunner loads the given map, it searches for a `main.lua` file in the same directory as the map. If none is found, it logs a warning to the console but continues to load the map. `main.lua` contains a `main` function. Much like most C-style languages, the `main` function is the entry point for the script's execution. If the `main.lua` file does not contain a `main` function, the engine throws an exception and MapRunner quits in an error state.
+
+The scripter's work is done in `main.lua`. The scripter is free to make as many Lua files as they want and import them as necessary, but the engine requires there to be a `main` function in `main.lua` to run.
+
+### The Entity-Component System and Lua
+Tantech engine is built as an entity-component system style of game engine. The concept can be a bit jarring to those used to more class-based entity systems, but its benefits&mdash;especially in scripting environments&mdash;outweigh its initial counterintuitiveness. This section introduces the concept of an entity-component system.
+
+Generally, **"entity"** in a game engine is a term used to denote an object in the game world. These are sometimes called GameObjects in other game engines. The player's avatar, for example, is an entity (as are the enemies they encounter, items they collect&mdash;basically anything that can be individualized in the game world).
 
 ## Concepts
 ### Lua
