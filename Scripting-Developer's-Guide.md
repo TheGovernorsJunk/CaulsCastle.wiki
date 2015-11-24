@@ -18,6 +18,7 @@ Ensure the project runs by building the solution, setting MapRunner as the Start
 
 #### Command Line
 If you're running from the command line. Run either cmd.exe (search it in Windows) or Git bash. (Note: If using Git bash, substitute backslashes ("\\") for forward slashes ("/").
+
     $ cd path\to\metroid_clone
     $ .\MapRunner.exe samples\map01\map.lua
 
