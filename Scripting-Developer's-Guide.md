@@ -17,10 +17,14 @@ The argument is a path to a Lua export from Tiled. The working directory setting
 Ensure the project runs by building the solution, setting MapRunner as the StartUp project (right-click MapRunner in the Solution Explorer and click Set as StartUp Project), and running. You should see the map appear in a new window and prompt in a console input.
 
 #### Command Line
-If you're running from the command line, you've most likely downloaded the binaries from AppVeyor. Run either cmd.exe (search it in Windows) or Git bash. (Note: If using Git bash, substitute backslashes ("\\") for forward slashes ("/").
+If you're running from the command line, you've most likely downloaded the binaries from AppVeyor. Otherwise, you should use the Visual Studio method above.
+
+Run either cmd.exe (search it in Windows) or Git bash and enter the following commands. (Note: If using Git bash, substitute backslashes ("\\") for forward slashes ("/").)
 
     $ cd path\to\metroid_clone
     $ .\MapRunner.exe samples\map01\map.lua
+
+This will run MapRunner loading the script at the given path. You should see a new window of the loaded map and a console input prompt.
 
 ## Concepts
 ### Lua
