@@ -16,6 +16,11 @@ The argument is a path to a Lua export from Tiled. The working directory setting
 
 Ensure the project runs by building the solution, setting MapRunner as the StartUp project (right-click MapRunner in the Solution Explorer and click Set as StartUp Project), and running. You should see the map appear in a new window and prompt in a console input.
 
+#### Command Line
+If you're running from the command line. Run either cmd.exe (search it in Windows) or Git bash. (Note: If using Git bash, substitute backslashes ("\\") for forward slashes ("/").
+    $ cd path\to\metroid_clone
+    $ .\MapRunner.exe samples\map01\map.lua
+
 ## Concepts
 ### Lua
 The scripting language of choice is [Lua](http://www.lua.org). As it says in the language's "About" page, "Lua is a powerful, fast, lightweight, embeddable scripting language." It's ability to be embedded in C programs makes it a good choice for this project.
