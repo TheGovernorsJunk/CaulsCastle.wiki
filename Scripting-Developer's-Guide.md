@@ -50,6 +50,21 @@ We also need to be able to destroy entities when they are no longer required. If
 
 That is the gist of an entity-component system. Now we'll cover how Tantech engine exposes its ECS interface to the Lua scripter.
 
+### Tantech Lua API
+Communication with the running Tantech engine is facilitated through a global object `te` in Lua. The following methods are available on the engine object:
+
+    -- Entity handling
+    te:printEntities
+    te:getEntity
+
+    -- Component modification
+    te:translatef
+    te:translateWorldf
+    te:translatev
+    te:translateWorldv
+    te:scalef
+    te:scalev
+
 ## Concepts
 ### Lua
 The scripting language of choice is [Lua](http://www.lua.org). As it says in the language's "About" page, "Lua is a powerful, fast, lightweight, embeddable scripting language." It's ability to be embedded in C programs makes it a good choice for this project.
