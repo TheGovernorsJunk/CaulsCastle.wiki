@@ -32,32 +32,34 @@ Here's a sample of what data might look like for a gargoyle creature with its ow
 In Tiled, give the type of the entity as the object type. Make sure the object is in the Entities layer.
 [[https://github.com/TheGovernorsJunk/CaulsCastle/blob/master/assets/misc/gargoyle_entity.PNG|alt=tiled_object_screenshot]]
 
-    -- assets/entities/entities.xml
-    <entities>
-      <file name="gargoyle.xml" />
-      ...
-    </entities>
+```xml
+-- assets/entities/entities.xml
+<entities>
+  <file name="gargoyle.xml" />
+  ...
+</entities>
 
-    -- assets/entities/gargoyle.xml
-    <entity name="gargoyle">
-      <animationgroup value="gargoyle_anims" />
-      ...
-    </entity>
+-- assets/entities/gargoyle.xml
+<entity name="gargoyle">
+  <animationgroup value="gargoyle_anims" />
+  ...
+</entity>
 
-    -- assets/spritesheets/image_data.xml
-    <image_data>
-      <atlases>
-        <file name="gargoyle_atlas.xml" /> <!-- references a TexturePacker atlas -->
-        ...
-      </atlases>
-      <animations>
-        <file name="gargoyle_idle_down.csv"> <!-- references GraphicsGale exported CSV -->
-          <animationgroup name="gargoyle_anims" type="idle_down" />
-        </file>
+-- assets/spritesheets/image_data.xml
+<image_data>
+  <atlases>
+    <file name="gargoyle_atlas.xml" /> <!-- references a TexturePacker atlas -->
+    ...
+  </atlases>
+  <animations>
+    <file name="gargoyle_idle_down.csv"> <!-- references GraphicsGale exported CSV -->
+      <animationgroup name="gargoyle_anims" type="idle_down" />
+    </file>
 
-        <file name="gargoyle_walk_left.csv">
-          <animationgroup name="gargoyle_anims" type="walk_left" />
-        </file>
-        ...
-      </animations>
-    </image_data>
+    <file name="gargoyle_walk_left.csv">
+      <animationgroup name="gargoyle_anims" type="walk_left" />
+    </file>
+    ...
+  </animations>
+</image_data>
+```
