@@ -31,7 +31,6 @@ Here's a sample of what data might look like for a gargoyle creature with its ow
 
     -- assets/entities/entities.xml
     <entities>
-      ...
       <file name="gargoyle.xml" />
       ...
     </entities>
