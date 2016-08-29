@@ -10,3 +10,9 @@ This node has a list of `file` nodes as children where the `name` attributes are
 This node has a list of `file` nodes as children where the `name` attributes are filenames of animation CSV files exported from GraphicsGale. (Within the CSV files, the "File Name" values should match the names found within atlas files.)
 
 If an animation is to be used as part of an animation group, add a `group` node with attributes `name` for the group name and `type` for the type this animation represents. Groups are determined from these nodes alone; there is no master group listing apart from the nodes here.
+
+#### Other
+Other data files, the atlases and the animation CSV files, are generated from TexturePacker and GraphicsGale respectively. You should not modify these files; however, it's not a bad idea to check that the image filenames in the atlases and CSV match.
+
+### Entity data
+Entities found in game are described in data files in `assets/entities`. The file `entities.xml` specifies all the other entities to be loaded through `file` nodes. If an entity is not listed here, it will not be recognized by the game engine.
