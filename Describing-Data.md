@@ -16,3 +16,46 @@ Other data files, the atlases and the animation CSV files, are generated from Te
 
 ### Entity data
 Entities found in game are described in data files in `assets/entities`. The file `entities.xml` specifies all the other entities to be loaded through `file` nodes. If an entity is not listed here, it will not be recognized by the game engine.
+
+An entity XML file represents the data for a particular kind of entity found in the game. Each must have a root `entity` node with a `name` attribute that identifies the type of entity. No two entities can share the same name.
+
+The node `animationgroup` is a child of `entity`. Its `value` value specifies which animation group to use as specified in `image_data.xml` (I realize the attribute name is inconsistent--the attribute will probably be named `name` in the future).
+
+### TMX
+Tiled outputs its data into TMX files. For convenience, they should be saved as XML for easy reading.
+
+The game loads entities through a specially named layer called "Entities." All objects in the Entities layer must have a type that specifies what kind of entity it is. This matches the value given for the `name` attribute of an entity XML root.
+
+### Sample Entries
+Here's a sample of what data might look like for a gargoyle creature with its own animations.
+
+    -- assets/entities/entities.xml
+    <entities>
+      ...
+      <file name="gargoyle.xml" />
+      ...
+    </entities>
+
+    -- assets/entities/gargoyle.xml
+    <entity name="gargoyle">
+      <animationgroup value="gargoyle_anims" />
+      ...
+    </entity>
+
+    -- assets/spritesheets/image_data.xml
+    <image_data>
+      <atlases>
+        <file name="gargoyle_atlas.xml" /> <!-- references a TexturePacker atlas -->
+        ...
+      </atlases>
+      <animations>
+        <file name="gargoyle_idle_down.csv"> <!-- references GraphicsGale exported CSV -->
+          <animationgroup name="gargoyle_anims" type="idle_down" />
+        </file>
+
+        <file name="gargoyle_walk_left.csv">
+          <animationgroup name="gargoyle_anims" type="walk_left" />
+        </file>
+        ...
+      </animations>
+    </image_data>
