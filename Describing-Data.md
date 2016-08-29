@@ -29,6 +29,9 @@ The game loads entities through a specially named layer called "Entities." All o
 ### Sample Entries
 Here's a sample of what data might look like for a gargoyle creature with its own animations.
 
+In Tiled, give the type of the entity as the object type. Make sure the object is in the Entities layer.
+[[https://github.com/TheGovernorsJunk/CaulsCastle/blob/master/assets/misc/gargoyle_entity.PNG|alt=tiled_object_screenshot]]
+
     -- assets/entities/entities.xml
     <entities>
       <file name="gargoyle.xml" />
